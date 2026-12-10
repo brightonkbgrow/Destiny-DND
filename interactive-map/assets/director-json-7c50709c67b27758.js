@@ -1,0 +1,2 @@
+// Director Preview 21: only JSON processing, no network or external telemetry.
+self.onmessage=async({data:{id,op,value}})=>{try{let result;if(op==='encode')result=new Blob([JSON.stringify(value)],{type:'application/json'});else if(op==='decode')result=JSON.parse(await value.text());else throw Error('Unsupported JSON operation');self.postMessage({id,ok:true,result});}catch(e){self.postMessage({id,ok:false,error:String(e?.message||e)});}};
